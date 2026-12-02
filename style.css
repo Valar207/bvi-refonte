@@ -149,9 +149,10 @@ a:hover::after { transform: scaleX(1); transform-origin: left; }
   filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0));
   pointer-events: none;
 }
-.folder:hover img, .folder:focus-visible img {
-  transform: translateY(-6px) scale(1.12) rotate(-4deg);
-  filter: drop-shadow(4px 8px 4px rgba(0, 0, 0, 0.45));
+/* survol seulement avec une vraie souris : sur iPhone, :hover reste collé à ce qui est sous le doigt (ex. après avoir fermé une fenêtre, l'icône dessous restait penchée) */
+.folder:focus-visible img { transform: translateY(-6px) scale(1.12) rotate(-4deg); filter: drop-shadow(4px 8px 4px rgba(0, 0, 0, 0.45)); }
+@media (hover: hover) {
+  .folder:hover img { transform: translateY(-6px) scale(1.12) rotate(-4deg); filter: drop-shadow(4px 8px 4px rgba(0, 0, 0, 0.45)); }
 }
 .folder:active img { transform: scale(0.92); transition-duration: 0.1s; }
 .folder.admin-icon { position: fixed; right: 0; bottom: var(--footer-h); z-index: 1; text-decoration: none; color: white; }   /* .folder.admin-icon : plus fort que « .folder { position: relative } » du badge */
@@ -211,10 +212,12 @@ h4 { padding: 8px; color: white; font-size: 12px; line-height: 20px; font-weight
 .header-right button img { display: block; transition: filter 0.15s; }
 .header-right button:active { transform: scale(0.85); }
 /* Négatif au survol */
-.header-right button:hover { background: black; }
-.header-right button:hover img { filter: invert(1); }
-.unactive-w .header-right button:hover { background: white; }
-.unactive-w .header-right button:hover img { filter: none; }
+@media (hover: hover) {
+  .header-right button:hover { background: black; }
+  .header-right button:hover img { filter: invert(1); }
+  .unactive-w .header-right button:hover { background: white; }
+  .unactive-w .header-right button:hover img { filter: none; }
+}
 
 .window-content {
   position: absolute; top: 51px; bottom: 0; left: 0; right: 0;
@@ -263,7 +266,7 @@ h4 { padding: 8px; color: white; font-size: 12px; line-height: 20px; font-weight
   background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.35), transparent);
   transform: translateY(0); opacity: 0; pointer-events: none;
 }
-.imgPlusTitle:hover .thumb::after { animation: scan 0.7s var(--ease-out); }
+@media (hover: hover) { .imgPlusTitle:hover .thumb::after { animation: scan 0.7s var(--ease-out); } }
 @keyframes scan { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(350%); } }
 .thumb img {
   height: 6rem; display: block; object-fit: cover;
@@ -271,14 +274,14 @@ h4 { padding: 8px; color: white; font-size: 12px; line-height: 20px; font-weight
   transition: opacity 0.5s, transform 0.6s var(--ease-out);
 }
 .thumb.loaded img { opacity: 1; transform: scale(1); }
-.imgPlusTitle:hover .thumb img { transform: scale(1.08); }
+@media (hover: hover) { .imgPlusTitle:hover .thumb img { transform: scale(1.08); } }
 /* Couleur d'accent = couleur du fond (animée), seulement dans les fenêtres noires (pas sur le bureau) */
 .window-content { --accent: var(--bg); }
 /* liens dans les légendes de la visionneuse (cadre blanc) : couleur du texte, soulignés */
 .description_img a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .description_img a::after { display: none; }
 .imgPlusTitle h2 { font-size: 18px; line-height: 22px; transition: color 0.2s; }
-.imgPlusTitle:hover h2 { color: var(--bg); }   /* couleur d'accent seulement au survol (demande de Lucas) */
+@media (hover: hover) { .imgPlusTitle:hover h2 { color: var(--bg); } }   /* couleur d'accent seulement au survol (demande de Lucas) */
 
 .foldersInW {
   cursor: pointer; margin: 1rem; width: 145px; text-align: center;
@@ -286,15 +289,17 @@ h4 { padding: 8px; color: white; font-size: 12px; line-height: 20px; font-weight
 }
 .foldersInW.in { animation: thumbIn 0.6s var(--ease-spring) forwards; animation-delay: var(--d, 0s); }
 .foldersInW img { height: 3rem; transition: transform 0.45s var(--ease-spring); }
-.foldersInW:hover img { transform: translateY(-5px) scale(1.12) rotate(-4deg); }
+@media (hover: hover) { .foldersInW:hover img { transform: translateY(-5px) scale(1.12) rotate(-4deg); } }
 .foldersInW h2 { font-size: 20px; line-height: 24px; transition: color 0.2s; }
-.foldersInW:hover h2 { color: var(--bg); }
+@media (hover: hover) { .foldersInW:hover h2 { color: var(--bg); } }
 /* l'icône du dossier prend aussi la couleur d'accent au survol : l'image sert de masque, la couleur vient du fond animé */
-.foldersInW:hover img {
-  object-fit: none; object-position: -9999px 0;
-  background: var(--bg);
-  -webkit-mask: url("assets/dossier.png") center / contain no-repeat;
-  mask: url("assets/dossier.png") center / contain no-repeat;
+@media (hover: hover) {
+  .foldersInW:hover img {
+    object-fit: none; object-position: -9999px 0;
+    background: var(--bg);
+    -webkit-mask: url("assets/dossier.png") center / contain no-repeat;
+    mask: url("assets/dossier.png") center / contain no-repeat;
+  }
 }
 
 .resize-handle {
@@ -316,7 +321,7 @@ footer.in { transform: none; transition: transform 0.7s var(--ease-out); }
   height: 32px; width: 32px; margin: 3px 3px 3px 8px; cursor: pointer; flex-shrink: 0;
   transition: transform 0.7s var(--ease-spring);
 }
-.B6circle:hover { transform: rotate(360deg) scale(1.1); }
+@media (hover: hover) { .B6circle:hover { transform: rotate(360deg) scale(1.1); } }
 .B6circle:active { transform: scale(0.85); transition-duration: 0.1s; }
 .line { border-left: 1px solid white; height: 35px; margin: 3px 10px; flex-shrink: 0; }
 .left-footer {
@@ -332,7 +337,7 @@ footer.in { transform: none; transition: transform 0.7s var(--ease-out); }
   transition: background-color 0.2s, color 0.2s;
 }
 .folder-footer img { height: 15px; transition: filter 0.2s; }
-.folder-footer:hover { background: #222; }
+@media (hover: hover) { .folder-footer:hover { background: #222; } }
 .folder-footer.activeFF { background: white; color: black; }
 .folder-footer.activeFF img { filter: brightness(0); }
 .folder-footer.minim { opacity: 0.55; }
